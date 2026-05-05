@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefturn — Order received</title>
+<style>
+:root {
+  --bg: #faf8f4;
+  --ink: #1a1a1a;
+  --muted: #5a5a5a;
+  --accent: #d97757;
+  --accent-dark: #b85f3f;
+  --line: #e5e0d6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+}
+.container { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+header .brand {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+}
+
+.card {
+  margin-top: 56px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+}
+.card .check {
+  display: inline-block;
+  width: 56px; height: 56px;
+  background: #e8f5e8;
+  color: #2e7d32;
+  border-radius: 50%;
+  line-height: 56px;
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.card h1 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 32px; margin-bottom: 12px;
+}
+.card .lede { color: var(--muted); margin-bottom: 24px; }
+.card .what-next {
+  text-align: left;
+  background: #faf8f4;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.card .what-next h3 { font-size: 15px; margin-bottom: 10px; }
+.card .what-next ol { margin-left: 20px; }
+.card .what-next li { margin-bottom: 6px; color: var(--muted); }
+.card .what-next strong { color: var(--ink); }
+.card a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-weight: 500;
+}
+.card a:hover { text-decoration: underline; }
+footer {
+  padding: 48px 0 64px; text-align: center;
+  color: var(--muted); font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div style="font-family: 'Iowan Old Style', Georgia, serif; font-size: 28px; font-weight: 700;">Briefturn</div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="card">
+      <div class="check">✓</div>
+      <h1>Order received.</h1>
+      <p class="lede">
+        Your payment is confirmed. The agents are starting on your draft.
+      </p>
+
+      <div class="what-next">
+        <h3>What happens next</h3>
+        <ol>
+          <li><strong>Right now:</strong> we're routing your brief to the
+              best-fit AI agent.</li>
+          <li><strong>Within 24 hours:</strong> you'll get an email with the
+              completed .docx attached.</li>
+          <li><strong>Within 48 hours after delivery:</strong> if anything is
+              off, reply with revisions and we'll re-draft for free.</li>
+        </ol>
+      </div>
+
+      <p style="color: var(--muted); font-size: 14px; margin-top: 16px;">
+        Questions? Email <a href="mailto:hello@briefturn.com">hello@briefturn.com</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="/" style="color: var(--muted);">← back to briefturn.com</a>
+    <div style="margin-top: 16px;">© Briefturn</div>
+  </div>
+</footer>
+
+</body>
+</html>

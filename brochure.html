@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefturn — How we work</title>
+<meta name="description" content="Briefturn is a fully autonomous content services company. Here's how the work gets done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #faf8f4;
+  --bg-alt:       #f4ede0;
+  --ink:          #1a1a1a;
+  --ink-2:        #2a2a2a;
+  --muted:        #5a5a5a;
+  --muted-2:      #8a8a8a;
+  --accent:       #d97757;
+  --accent-dark:  #b85f3f;
+  --accent-soft:  #f7e6dc;
+  --line:         #e5e0d6;
+  --line-strong:  #d4ccba;
+  --card:         #ffffff;
+  --shadow-sm:    0 1px 2px rgba(26, 26, 26, 0.04), 0 2px 8px rgba(26, 26, 26, 0.04);
+  --shadow-md:    0 4px 12px rgba(26, 26, 26, 0.06), 0 12px 32px rgba(26, 26, 26, 0.06);
+  --serif:        "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans:         "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink-2);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--accent-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+.wide      { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+/* ─── COVER ─────────────────────────────────────────────────────────────── */
+.cover {
+  min-height: 90vh;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(217, 119, 87, 0.10), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(217, 119, 87, 0.06), transparent 50%),
+    var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 0 64px;
+  position: relative;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: center; }
+.brand {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand .dot { color: var(--accent); }
+.cover-eyebrow {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cover-headline {
+  font-family: var(--serif);
+  font-size: clamp(48px, 8vw, 92px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 24px 0;
+  max-width: 14ch;
+}
+.cover-headline em { color: var(--accent-dark); font-style: italic; font-weight: 500; }
+.cover-lede {
+  font-size: 22px;
+  color: var(--muted);
+  max-width: 56ch;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.cover-meta span strong { color: var(--ink); display: block; font-size: 14px; margin-top: 2px; text-transform: none; letter-spacing: normal; font-weight: 600; }
+
+/* ─── SECTION SCAFFOLD ─────────────────────────────────────────────────── */
+section { padding: 96px 0; border-top: 1px solid var(--line); }
+section.tinted { background: linear-gradient(180deg, #fbf7ee 0%, var(--bg) 100%); }
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-dark);
+  margin-bottom: 16px;
+}
+.section-headline {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 16px;
+  max-width: 22ch;
+}
+.section-lede {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 64ch;
+  margin-bottom: 48px;
+  line-height: 1.55;
+}
+
+/* ─── VALUE PROPS ──────────────────────────────────────────────────────── */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.value {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.value:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.value-num {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.value-num small { font-size: 18px; color: var(--muted); font-weight: 400; }
+.value h4 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 8px 0 6px;
+}
+.value p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+/* ─── OFFER CARD ───────────────────────────────────────────────────────── */
+.offer-card {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 48px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.offer-card .badge {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.offer-card h3 {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 16px;
+  letter-spacing: -0.015em;
+}
+.offer-card .features {
+  list-style: none;
+  margin: 24px 0;
+}
+.offer-card .features li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.offer-card .features li:last-child { border-bottom: none; }
+.offer-card .features li::before {
+  content: "✓";
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.offer-card .price {
+  background: var(--bg-alt);
+  border-radius: 14px;
+  padding: 32px 28px;
+  text-align: center;
+  position: sticky;
+  top: 24px;
+}
+.offer-card .price .amount {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.offer-card .price .amount-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.offer-card .price .turnaround {
+  margin: 20px 0;
+  padding: 12px;
+  background: white;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.offer-card .price .cta {
+  display: block;
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.offer-card .price .cta:hover { background: var(--accent-dark); text-decoration: none; }
+
+/* ─── ORG CHART ────────────────────────────────────────────────────────── */
+.org {
+  display: grid;
+  gap: 16px;
+}
+.org-tier {
+  display: grid;
+  gap: 12px;
+}
+.org-tier-label {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  margin: 8px 0 4px;
+}
+.org-row {
+  display: grid;
+  gap: 12px;
+}
+.org-row.cols-1 { grid-template-columns: minmax(280px, 480px); justify-content: center; }
+.org-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.org-row.cols-5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 760px) {
+  .org-row.cols-3, .org-row.cols-5 { grid-template-columns: 1fr; }
+  .offer-card { grid-template-columns: 1fr; padding: 32px; }
+  .offer-card .price { position: static; }
+}
+.role {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  text-align: left;
+}
+.role.tier-c    { border-color: var(--accent);     background: linear-gradient(180deg, #fff5ee 0%, #ffffff 100%); }
+.role.tier-mid  { border-color: var(--line-strong); }
+.role.tier-spec { background: var(--card); }
+.role .role-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+.role .role-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.role .role-impl {
+  font-size: 12px;
+  color: var(--muted-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 8px;
+}
+.role .role-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Specialist mini-cards (more compact for the row of 10) */
+.specialists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.spec {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+}
+.spec .spec-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.spec .spec-tier {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  background: var(--bg-alt);
+  padding: 2px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.spec.opus .spec-tier { color: white; background: var(--accent); }
+.spec .spec-role { color: var(--muted); font-size: 12px; }
+
+/* ─── FLOW WALKTHROUGH ─────────────────────────────────────────────────── */
+.flow {
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+.flow::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  top: 28px; bottom: 28px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  align-items: start;
+  position: relative;
+}
+.flow-num {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  color: var(--accent-dark);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+.flow-content h5 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 8px 0 4px;
+  letter-spacing: -0.01em;
+}
+.flow-content p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+/* ─── PULL QUOTE ───────────────────────────────────────────────────────── */
+.quote {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+  max-width: 28ch;
+  margin: 0 auto;
+  letter-spacing: -0.015em;
+}
+.quote::before { content: "“"; color: var(--accent); font-size: 1.2em; line-height: 0; vertical-align: -0.4em; margin-right: 0.05em; }
+.quote::after  { content: "”"; color: var(--accent); font-size: 1.2em; line-height: 0; vertical-align: -0.4em; margin-left: 0.05em; }
+.quote-source { display: block; font-family: var(--sans); font-size: 13px; font-style: normal; font-weight: 500; color: var(--muted); margin-top: 24px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ─── CTA SECTION ──────────────────────────────────────────────────────── */
+.cta-block {
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  color: white;
+  padding: 80px 32px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-block::before {
+  content: "";
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 60%; height: 200%;
+  background: radial-gradient(circle, rgba(217, 119, 87, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-block h3 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  position: relative;
+}
+.cta-block p { font-size: 18px; color: #c0c0c0; margin-bottom: 32px; max-width: 56ch; margin-left: auto; margin-right: auto; position: relative; }
+.cta-block .cta {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 16px 40px;
+  border-radius: 100px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 0 8px;
+  position: relative;
+  transition: transform 0.15s, background 0.15s;
+}
+.cta-block .cta:hover { background: var(--accent-dark); transform: translateY(-1px); text-decoration: none; }
+.cta-block .cta.secondary { background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); }
+.cta-block .cta.secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ─── COMPARISON TABLE ─────────────────────────────────────────────────── */
+.compare {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.compare table { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: 16px 20px; text-align: left; font-size: 14px; }
+.compare th {
+  background: var(--bg-alt);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.compare td { border-top: 1px solid var(--line); color: var(--muted); }
+.compare td:first-child { font-weight: 500; color: var(--ink); }
+.compare td.win { color: var(--accent-dark); font-weight: 600; }
+.compare td.lose { color: var(--muted-2); }
+
+/* ─── FOOTER ───────────────────────────────────────────────────────────── */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer .brand { font-size: 20px; margin-bottom: 12px; }
+footer a { color: var(--muted); margin: 0 12px; }
+
+@media print {
+  section { page-break-inside: avoid; padding: 48px 0; }
+  .cover { min-height: 100vh; }
+  .cta-block { background: white !important; color: var(--ink) !important; border: 1px solid var(--line); }
+  .cta-block p { color: var(--muted) !important; }
+  body { font-size: 12px; }
+  a { color: var(--ink); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── COVER ────────────────────────────────────────────────────────── -->
+<header class="cover">
+  <div class="container cover-top">
+    <div class="brand">Briefturn<span class="dot">.</span></div>
+    <span class="cover-eyebrow">How we work · 2026</span>
+  </div>
+
+  <div class="container">
+    <h1 class="cover-headline">Five SEO blog posts. <em>Tomorrow morning.</em></h1>
+    <p class="cover-lede">
+      Briefturn is a fully autonomous content services company. Ten specialist
+      AI agents, one quality-control layer, three minutes of human attention
+      per delivered order — at $39, with a 99% gross margin and zero seats to
+      buy.
+    </p>
+  </div>
+
+  <div class="container cover-meta">
+    <span>One offer<strong>5 SEO blog posts · $39</strong></span>
+    <span>SLA<strong>24 hours, end-to-end</strong></span>
+    <span>Quality<strong>4.5/5 average rating</strong></span>
+  </div>
+</header>
+
+<!-- ─── VALUE PROPS ───────────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Why Briefturn</div>
+    <h2 class="section-headline">Faster than a freelancer. Cheaper than an agency. Honest about how.</h2>
+    <p class="section-lede">
+      We don't have writers. We have a fleet of specialist AI agents — one
+      for blog posts, one for code, one for landing pages, one for chatbot
+      training data — supervised by a second AI that scores every
+      deliverable before it ships. The whole thing runs 24/7.
+    </p>
+
+    <div class="value-grid">
+      <div class="value">
+        <div class="value-num">24<small>h</small></div>
+        <h4>Brief in, deliverable out</h4>
+        <p>Order before midnight, get your .docx in your inbox by morning. Same SLA whether you order one or twenty.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">99<small>%</small></div>
+        <h4>Pass the QA bar — or it doesn't ship</h4>
+        <p>Every draft is reviewed by an independent QA agent. If it scores below the bar, we re-route to a different agent automatically. You only see deliveries that passed.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">$39</div>
+        <h4>Flat price, no upsells, no subscription</h4>
+        <p>One-time purchase. Pay through Stripe, deliverable by email. No accounts to manage. No "starting at" fine print.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">100<small>%</small></div>
+        <h4>AI-disclosed, by default</h4>
+        <p>Every deliverable comes with a transparent disclosure: this was drafted by AI, reviewed by AI, with the model and quality score on the receipt. You can republish or rewrite. No surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THE OFFER ─────────────────────────────────────────────────────── -->
+<section class="tinted">
+  <div class="container">
+    <div class="section-eyebrow">The offer</div>
+    <h2 class="section-headline">Five SEO-optimized blog posts, $39, in 24 hours.</h2>
+    <p class="section-lede">
+      One package. One price. One file in your inbox. No menu, no upsells,
+      no "starting at." If you have a topic, we have a deliverable.
+    </p>
+
+    <div class="offer-card">
+      <div>
+        <div class="badge">Offer A</div>
+        <h3>5 SEO Blog Posts</h3>
+        <p style="color: var(--muted); font-size: 16px; margin-bottom: 16px;">
+          Full deliverable: five articles, ~1,000 words each, in a single
+          .docx file, ready to paste into your CMS.
+        </p>
+        <ul class="features">
+          <li>5 fully-written articles, ~1,000 words each (5,000 words total)</li>
+          <li>SEO-friendly H1 / H2 / H3 structure throughout</li>
+          <li>Target keyword research and integration per article</li>
+          <li>Meta descriptions (≤160 chars) for every article</li>
+          <li>Internal linking suggestions across the set</li>
+          <li>Delivered as a single .docx by email</li>
+          <li>Free revisions for 48 hours after delivery</li>
+        </ul>
+      </div>
+      <div class="price">
+        <div class="amount">$39</div>
+        <div class="amount-sub">one-time, no subscription</div>
+        <div class="turnaround">⚡ 24 hours, end-to-end</div>
+        <a href="https://briefturn.com" class="cta">Order now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ORG CHART ─────────────────────────────────────────────────────── -->
+<section>
+  <div class="wide">
+    <div class="section-eyebrow">How the work gets done</div>
+    <h2 class="section-headline">An organization of agents. Not a chatbot.</h2>
+    <p class="section-lede">
+      Most "AI writing tools" are a wrapper around one model and one prompt.
+      Briefturn is structured like a real services company — with a sales
+      team, an operations layer, a quality-control function, an HR system
+      that tracks performance, and ten specialists matched to your work.
+    </p>
+
+    <div class="org">
+      <!-- Tier 1: Front office -->
+      <div class="org-tier">
+        <div class="org-tier-label">FRONT OFFICE</div>
+        <div class="org-row cols-3">
+          <div class="role tier-c">
+            <div class="role-tag">Sales</div>
+            <div class="role-name">Head of Sales</div>
+            <div class="role-impl">briefturn.com + Stripe</div>
+            <div class="role-desc">Customer-facing landing page, brief intake form, secure checkout. Never sleeps.</div>
+          </div>
+          <div class="role tier-c">
+            <div class="role-tag">Order Intake</div>
+            <div class="role-name">Receptionist</div>
+            <div class="role-impl">Stripe webhook + parser</div>
+            <div class="role-desc">Verifies the payment, opens a job ticket, hands it to operations.</div>
+          </div>
+          <div class="role tier-c">
+            <div class="role-tag">Delivery</div>
+            <div class="role-name">Mailroom</div>
+            <div class="role-impl">Resend + attachment</div>
+            <div class="role-desc">Sends the finished .docx to the customer's inbox, with disclosure and revision offer.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 2: Middle management -->
+      <div class="org-tier">
+        <div class="org-tier-label">OPERATIONS</div>
+        <div class="org-row cols-3">
+          <div class="role tier-mid">
+            <div class="role-tag">Routing</div>
+            <div class="role-name">Routing Director</div>
+            <div class="role-impl">Orchestrator</div>
+            <div class="role-desc">Scores every order against all 10 specialists on 5 factors. Picks the best fit. Improves over time as performance data accumulates.</div>
+          </div>
+          <div class="role tier-mid">
+            <div class="role-tag">Production</div>
+            <div class="role-name">Production Manager</div>
+            <div class="role-impl">Runner</div>
+            <div class="role-desc">Hands the brief to the specialist, manages multi-stage handoffs, retries on failures, enforces cost ceilings.</div>
+          </div>
+          <div class="role tier-mid">
+            <div class="role-tag">Quality</div>
+            <div class="role-name">Head of Quality</div>
+            <div class="role-impl">Auto-Eval Reviewer</div>
+            <div class="role-desc">Independent QA. Reads every deliverable, scores it 0–5 against the contract. Below the bar = re-route to a different specialist.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 3: 10 specialists -->
+      <div class="org-tier">
+        <div class="org-tier-label">SPECIALIST WORKFORCE</div>
+        <div class="specialists">
+          <div class="spec opus">
+            <div class="spec-name">Code <span class="spec-tier">Opus</span></div>
+            <div class="spec-role">Software engineer · scripts, bug fixes, code review</div>
+          </div>
+          <div class="spec opus">
+            <div class="spec-name">Creative <span class="spec-tier">Opus</span></div>
+            <div class="spec-role">Creative director · briefs, brand voice, image prompts</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Writing <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Senior writer · blogs, articles, product copy</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Marketing <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Direct-response copywriter · ads, landing pages, email</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Data <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Data ops · entry, research, lead lists, spreadsheets</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Translation <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Translator · documents, websites, subtitles</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Voice/Podcast <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Audio scriptwriter · podcasts, narration, voiceover</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Support <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Support specialist · FAQ, chatbot, help center</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Video Director <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">Pre-production · scripts, b-roll, captions, packages</div>
+          </div>
+          <div class="spec">
+            <div class="spec-name">Thumbnails <span class="spec-tier">Sonnet</span></div>
+            <div class="spec-role">YouTube thumbnail concepts · CTR-optimized</div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--muted-2); margin-top: 12px; text-align: center;">
+          Two model tiers — premium for code &amp; creative direction, mid for everything else.
+          Routing Director picks per order based on what each specialist costs vs. what the work needs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FLOW ──────────────────────────────────────────────────────────── -->
+<section class="tinted">
+  <div class="container">
+    <div class="section-eyebrow">A single order, end to end</div>
+    <h2 class="section-headline">From "buy now" to "in your inbox" in three minutes.</h2>
+    <p class="section-lede">
+      This is what happens after a customer pays. Zero human involvement.
+      Every step logged, scored, and recoverable.
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h5>Customer pays $39 through Stripe</h5>
+          <p>Brief and email travel inside the payment metadata so we never have a paid order with a missing brief.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h5>Stripe webhook fires; order ticket created</h5>
+          <p>The Receptionist verifies the payment signature and opens a job in the queue with status 'new'.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h5>Routing Director picks the best specialist</h5>
+          <p>Scores all 10 specialists against the brief. For an SEO blog post, WritingAgent typically wins with a top score around 70-90.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h5>Production Manager dispatches the work</h5>
+          <p>Hands the brief to the specialist. Status moves to 'in_progress'. Specialist drafts the deliverable using the appropriate model tier.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h5>Head of Quality reviews the draft</h5>
+          <p>Independent scoring from 0–5 against the original brief. If the rating drops below 2.5, the work is re-routed to a different specialist automatically. Most orders pass on the first attempt.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <h5>Mailroom delivers the .docx by email</h5>
+          <p>Customer gets the deliverable as an attachment, with a transparent disclosure of how it was made and a free-revisions offer good for 48 hours.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">7</div>
+        <div class="flow-content">
+          <h5>HR records the outcome; org gets smarter</h5>
+          <p>The specialist's track record gets updated. Next time a similar order comes in, the Routing Director knows who actually delivers — not who looks good on paper.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PULL QUOTE ────────────────────────────────────────────────────── -->
+<section>
+  <div class="container">
+    <div class="quote">
+      The only "AI content service" that comes with a real
+      org chart and a real receipt.
+      <span class="quote-source">— What we tell our customers</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPARISON ────────────────────────────────────────────────────── -->
+<section class="tinted">
+  <div class="container">
+    <div class="section-eyebrow">How we compare</div>
+    <h2 class="section-headline">Honest comparison.</h2>
+    <p class="section-lede">
+      The closest alternatives, what they cost, what you get, what you wait for.
+    </p>
+
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Briefturn</th>
+            <th>Freelance writer</th>
+            <th>Content agency</th>
+            <th>DIY ChatGPT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price for 5 × 1,000-word posts</td>
+            <td class="win">$39</td>
+            <td>$200–$500</td>
+            <td>$1,500+</td>
+            <td>$20/mo + your time</td>
+          </tr>
+          <tr>
+            <td>Turnaround</td>
+            <td class="win">24 hours</td>
+            <td>3–14 days</td>
+            <td>2–4 weeks</td>
+            <td>Depends</td>
+          </tr>
+          <tr>
+            <td>Quality control</td>
+            <td class="win">Independent AI reviewer, every draft</td>
+            <td>Self-reported</td>
+            <td>Editor (sometimes)</td>
+            <td>You</td>
+          </tr>
+          <tr>
+            <td>AI disclosure</td>
+            <td class="win">Built into every receipt</td>
+            <td>Often not disclosed</td>
+            <td>Often not disclosed</td>
+            <td>You decide</td>
+          </tr>
+          <tr>
+            <td>Account / login</td>
+            <td class="win">None — pay & receive</td>
+            <td>Email back-and-forth</td>
+            <td>Project portal</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Free revisions</td>
+            <td class="win">48 hours, no questions</td>
+            <td>Sometimes</td>
+            <td>Per contract</td>
+            <td>You re-prompt</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ───────────────────────────────────────────────────────────── -->
+<section style="border-top: none;">
+  <div class="container">
+    <div class="cta-block">
+      <h3>Place your first order today.</h3>
+      <p>
+        $39, no account, in your inbox tomorrow morning. If you don't love
+        it, the revision is free and the refund is one email away.
+      </p>
+      <a href="https://briefturn.com" class="cta">Order at briefturn.com →</a>
+      <a href="mailto:hello@briefturn.com" class="cta secondary">Talk to a human</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand">Briefturn<span class="dot" style="color: var(--accent);">.</span></div>
+    <div>AI-drafted content, delivered fast. Honest about how.</div>
+    <div style="margin-top: 16px;">
+      <a href="https://briefturn.com">briefturn.com</a>
+      <a href="https://briefturn.com/terms.html">Terms &amp; AI Disclosure</a>
+      <a href="mailto:hello@briefturn.com">hello@briefturn.com</a>
+    </div>
+    <div style="margin-top: 20px; color: var(--muted-2); font-size: 12px;">© Briefturn · Made by ten agents and one founder.</div>
+  </div>
+</footer>
+
+</body>
+</html>
