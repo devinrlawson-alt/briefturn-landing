@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefturn — 30-Day Mental Clarity Reset Workbook</title>
+<meta name="description" content="A personalised 30-day system to reduce overthinking and anxiety. Daily guided exercises, delivered as a PDF in 24 hours. $14.99.">
+<meta property="og:title" content="30-Day Mental Clarity Reset Workbook — Briefturn">
+<meta property="og:description" content="Reduce mental noise and regain decision clarity in 30 days. Personalised daily system, PDF delivery, $14.99.">
+<style>
+:root {
+  --bg: #f7f9f7;
+  --ink: #1a2e1a;
+  --muted: #4a5e4a;
+  --accent: #7d9b76;
+  --accent-dark: #5a7a54;
+  --line: #d8e5d6;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+header .brand {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+}
+header .tagline { color: var(--muted); margin-top: 4px; font-size: 15px; }
+header .brand a { color: var(--ink); text-decoration: none; }
+
+.hero { padding: 56px 0 24px; }
+.hero .badge {
+  display: inline-block;
+  background: #eef3ed;
+  color: var(--accent-dark);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 42px; line-height: 1.15; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.hero p.lede { color: var(--muted); font-size: 19px; max-width: 580px; }
+
+.outcome-row {
+  display: flex; gap: 16px; margin: 28px 0;
+  flex-wrap: wrap;
+}
+.outcome-item {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  flex: 1 1 180px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.outcome-item strong { display: block; color: var(--ink); margin-bottom: 2px; font-size: 15px; }
+
+.offer {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 32px 0;
+}
+.offer .price {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 36px; font-weight: 700; color: var(--accent-dark);
+}
+.offer .price-suffix { color: var(--muted); font-size: 16px; font-weight: 400; }
+.offer h2 { font-size: 22px; margin: 4px 0 12px; }
+.offer ul { margin: 12px 0 16px 18px; }
+.offer ul li { margin-bottom: 4px; color: var(--muted); }
+.offer .sla {
+  display: inline-block; background: #eef3ed; color: var(--accent-dark);
+  padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 600;
+  margin-top: 8px;
+}
+
+form { margin-top: 8px; }
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;
+}
+.field .hint { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  background: white;
+}
+.field textarea { resize: vertical; min-height: 80px; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none; border-color: var(--accent);
+}
+
+button.cta {
+  display: block; width: 100%;
+  padding: 16px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  margin-top: 8px;
+  transition: background 0.15s;
+}
+button.cta:hover { background: var(--accent-dark); }
+button.cta:disabled { background: #c0c0c0; cursor: wait; }
+
+.trust {
+  margin-top: 32px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.trust h3 { color: var(--ink); font-size: 16px; margin-bottom: 12px; }
+.trust ul { margin-left: 20px; }
+.trust ul li { margin-bottom: 6px; }
+.trust strong { color: var(--ink); }
+
+.week-preview {
+  margin: 32px 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.week-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+.week-card .week-num {
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px;
+}
+.week-card h4 { font-size: 15px; margin-bottom: 4px; }
+.week-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+.error {
+  background: #fce8e6; color: #b85f3f; padding: 12px 14px;
+  border-radius: 6px; margin: 12px 0; font-size: 14px; display: none;
+}
+.error.visible { display: block; }
+
+footer {
+  padding: 48px 0 64px; text-align: center;
+  color: var(--muted); font-size: 13px; border-top: 1px solid var(--line);
+  margin-top: 64px;
+}
+footer a { color: var(--muted); margin: 0 12px; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: 32px; }
+  .container { padding: 0 16px; }
+  .week-preview { grid-template-columns: 1fr; }
+  .outcome-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand"><a href="/">Briefturn</a></div>
+    <div class="tagline">AI-crafted content, delivered fast.</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="badge">30-Day Program · PDF Delivery</div>
+      <h1>Reduce mental noise.<br>Regain clarity in 30 days.</h1>
+      <p class="lede">
+        A personalised daily workbook designed to break the cycle of overthinking,
+        reduce anxiety spikes, and build lasting mental control — one structured
+        day at a time.
+      </p>
+
+      <div class="outcome-row">
+        <div class="outcome-item">
+          <strong>Fewer racing thoughts</strong>
+          Daily prompts interrupt the spiral before it starts.
+        </div>
+        <div class="outcome-item">
+          <strong>Measurable progress</strong>
+          Score your mental state each day and watch it shift.
+        </div>
+        <div class="outcome-item">
+          <strong>Real techniques</strong>
+          Not a blank journal — a structured system with exercises.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="week-preview">
+        <div class="week-card">
+          <div class="week-num">Week 1</div>
+          <h4>Awareness</h4>
+          <p>Identify your thought patterns and trigger sources.</p>
+        </div>
+        <div class="week-card">
+          <div class="week-num">Week 2</div>
+          <h4>Interruption</h4>
+          <p>Stop the spiral with breathing resets and pattern breaks.</p>
+        </div>
+        <div class="week-card">
+          <div class="week-num">Week 3</div>
+          <h4>Reframing</h4>
+          <p>Replace negative loops with grounded, realistic thoughts.</p>
+        </div>
+        <div class="week-card">
+          <div class="week-num">Week 4</div>
+          <h4>Control</h4>
+          <p>Build a daily mental reset routine you'll actually keep.</p>
+        </div>
+      </div>
+
+      <div class="offer">
+        <div class="price">$14.99<span class="price-suffix"> &middot; one-time</span></div>
+        <h2>30-Day Mental Clarity Reset Workbook</h2>
+        <ul>
+          <li>Personalised to your specific challenge (overthinking, anxiety, fatigue)</li>
+          <li>30 daily pages with a 7-point guided structure</li>
+          <li>Baseline + final assessment to track your progress</li>
+          <li>Week-by-week technique progression</li>
+          <li>Printable PDF — works on paper or iPad</li>
+        </ul>
+        <div class="sla">⚡ Delivered within 24 hours of payment</div>
+
+        <form id="orderForm" style="margin-top: 24px;">
+          <div class="error" id="errBox"></div>
+
+          <div class="field">
+            <label for="email">Where should we email your workbook?</label>
+            <input type="email" id="email" name="email" required
+                   placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="first_name">Your first name (optional)</label>
+            <div class="hint">We'll personalise the cover page for you.</div>
+            <input type="text" id="first_name" name="first_name" maxlength="60"
+                   placeholder="e.g. Alex">
+          </div>
+
+          <div class="field">
+            <label for="primary_challenge">What's your biggest mental challenge right now?</label>
+            <div class="hint">Be specific — the more you tell us, the more personalised your workbook will be.</div>
+            <select id="primary_challenge" name="primary_challenge" required>
+              <option value="">— pick the closest one —</option>
+              <option value="overthinking and replaying conversations">Overthinking / replaying conversations</option>
+              <option value="anxiety and worry spirals">Anxiety and worry spirals</option>
+              <option value="mental fatigue and difficulty focusing">Mental fatigue / difficulty focusing</option>
+              <option value="decision paralysis">Decision paralysis</option>
+              <option value="racing thoughts at night">Racing thoughts at night / can't switch off</option>
+              <option value="chronic stress and overwhelm">Chronic stress and overwhelm</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="time_per_day">How much time can you commit each day?</label>
+            <select id="time_per_day" name="time_per_day" required>
+              <option value="">— pick one —</option>
+              <option value="5 minutes">5 minutes (quick daily check-in)</option>
+              <option value="10 minutes">10 minutes (standard)</option>
+              <option value="15 minutes">15 minutes (deeper work)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything else we should know? (optional)</label>
+            <div class="hint">Specific situations, triggers, or things that have or haven't worked before.</div>
+            <textarea id="notes" name="notes" maxlength="1000"
+                      placeholder="e.g. I tend to spiral before work meetings; I've tried meditation but can't stick with it"></textarea>
+          </div>
+
+          <button type="submit" class="cta" id="submitBtn">
+            Get my personalised workbook — $14.99
+          </button>
+        </form>
+      </div>
+
+      <div class="trust">
+        <h3>How it works</h3>
+        <ul>
+          <li><strong>You pay $14.99.</strong> Stripe handles payment securely. We never see your card.</li>
+          <li><strong>AI builds your workbook.</strong> Using your brief, our AI creates a personalised 30-day program — not a generic template.</li>
+          <li><strong>Quality checked before delivery.</strong> A second AI agent reviews the workbook before it ships. Anything below standard gets rebuilt automatically.</li>
+          <li><strong>You receive a PDF within 24 hours.</strong> Print it, use it on iPad, or fill it in digitally.</li>
+          <li><strong>AI disclosure.</strong> This workbook is created by AI (Anthropic's Claude). It is not a replacement for professional mental health support.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="/">All products</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:hello@briefturn.com">Contact</a>
+    <div style="margin-top: 16px;">© Briefturn</div>
+  </div>
+</footer>
+
+<script>
+const API_BASE = "https://api.briefturn.com";
+
+document.getElementById("orderForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  const errBox = document.getElementById("errBox");
+  errBox.classList.remove("visible");
+  btn.disabled = true;
+  btn.textContent = "Creating secure checkout…";
+
+  const form = e.target;
+  const payload = {
+    offer_id:          "mental_clarity_workbook",
+    email:             form.email.value.trim(),
+    first_name:        form.first_name.value.trim(),
+    primary_challenge: form.primary_challenge.value,
+    time_per_day:      form.time_per_day.value,
+    notes:             form.notes.value.trim(),
+  };
+
+  try {
+    const resp = await fetch(`${API_BASE}/briefturn/checkout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.detail || `HTTP ${resp.status}`);
+    }
+    window.location.href = data.checkout_url;
+  } catch (err) {
+    errBox.textContent = "Couldn't create checkout: " + err.message;
+    errBox.classList.add("visible");
+    btn.disabled = false;
+    btn.textContent = "Get my personalised workbook — $14.99";
+  }
+});
+</script>
+
+</body>
+</html>
