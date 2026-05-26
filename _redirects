@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects — legacy URL preservation
+# Old top-level SEO product URLs (success/terms) now live under /blog-posts/
+/success.html      /blog-posts/success.html    301
+/terms.html        /blog-posts/terms.html      301
+# Old Mental Clarity workbook page → new /workbooks/ home
+/clarity.html      /workbooks/                 301
