@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefturn Weekly Devotional — Launching soon</title>
+<meta name="description" content="A short, illustrated weekly devotional on faith, fear, and the quiet power of choosing what is true.">
+<style>
+:root {
+  --bg: #FBF7EF;
+  --ink: #333333;
+  --soft: #5C5C57;
+  --sage: #A8B8A1;
+  --blue: #8FA7B3;
+  --line: #D7C9B3;
+  --frame: #686056;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.container { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+
+header { padding: 56px 0 24px; }
+header .kicker {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--blue); font-weight: 700;
+}
+
+main { flex: 1; padding: 24px 0 64px; }
+main h1 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 20px;
+}
+main .subtitle {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-style: italic; font-size: 21px; color: var(--soft);
+  margin-bottom: 32px;
+  max-width: 560px;
+}
+main p {
+  color: var(--soft); max-width: 540px; margin-bottom: 28px;
+}
+
+.launching {
+  display: inline-block;
+  background: rgba(168, 184, 161, 0.22);
+  color: var(--frame); font-weight: 600;
+  padding: 6px 14px; border-radius: 4px; font-size: 12px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+footer { padding: 24px 0 56px; }
+footer a {
+  color: var(--soft); text-decoration: none; font-size: 14px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+footer a:hover { border-color: var(--soft); }
+
+@media (max-width: 600px) {
+  main h1 { font-size: 36px; }
+  main .subtitle { font-size: 19px; }
+  .container { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="kicker">Briefturn Weekly Devotional</div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <h1>A small, steady turn toward the light.</h1>
+    <p class="subtitle">A weekly illustrated devotional on faith, fear, and the quiet power of choosing what is true.</p>
+    <p>Each week, subscribers receive one short, story-driven reflection — delivered as an illustrated PDF by email. Issues 1 and 3 are free; the rest are part of the subscription.</p>
+    <span class="launching">Launching soon</span>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="/">← Back to Briefturn</a>
+  </div>
+</footer>
+
+</body>
+</html>

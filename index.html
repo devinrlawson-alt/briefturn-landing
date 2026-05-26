@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefturn — A house of focused products</title>
+<meta name="description" content="Briefturn is the brand under which a series of focused products live — different audiences, different purposes, same standard of work.">
+<meta property="og:title" content="Briefturn — A house of focused products">
+<meta property="og:description" content="Briefturn is the brand under which a series of focused products live — different audiences, different purposes, same standard of work.">
+<style>
+:root {
+  --bg: #faf8f4;
+  --ink: #1a1a1a;
+  --muted: #5a5a5a;
+  --accent: #d97757;
+  --accent-dark: #b85f3f;
+  --line: #e5e0d6;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+header .brand {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+}
+header .tagline { color: var(--muted); margin-top: 4px; font-size: 15px; }
+
+.hero { padding: 56px 0 16px; }
+.hero h1 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 42px; line-height: 1.15; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.hero p.lede { color: var(--muted); font-size: 19px; max-width: 600px; }
+
+.product-grid {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0 64px;
+}
+.product-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.product-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(217, 119, 87, 0.08);
+}
+.product-card .label {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.product-card h2 {
+  font-family: "Iowan Old Style", Georgia, serif;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.product-card p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.product-card .meta {
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-bottom: 16px;
+}
+.product-card .cta {
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: 15px;
+}
+.product-card:hover .cta { color: var(--accent); }
+
+.about {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 28px;
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+.about strong { color: var(--ink); }
+
+footer {
+  padding: 48px 0 64px; text-align: center;
+  color: var(--muted); font-size: 13px; border-top: 1px solid var(--line);
+  margin-top: 24px;
+}
+footer a { color: var(--muted); margin: 0 12px; text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 32px; }
+  .container { padding: 0 16px; }
+  .product-card { padding: 22px; }
+  .product-card h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">Briefturn</div>
+    <div class="tagline">A house of focused products.</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Briefturn is the brand under which a series of focused products live.</h1>
+      <p class="lede">
+        Different audiences, different purposes, same standard of work.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="product-grid">
+
+        <a class="product-card" href="/blog-posts/">
+          <div class="label">01 · BLOG POSTS</div>
+          <h2>Five SEO blog posts, in your inbox tomorrow.</h2>
+          <p>Tell us your topic. AI agents draft five SEO-optimized articles overnight; we deliver a polished .docx the next morning.</p>
+          <div class="meta">$39 · one-time · delivered by email</div>
+          <span class="cta">Visit Blog Posts →</span>
+        </a>
+
+        <a class="product-card" href="/devotional/">
+          <div class="label">02 · WEEKLY DEVOTIONAL</div>
+          <h2>Short, illustrated weekly devotionals.</h2>
+          <p>A story-driven reflection on faith, fear, and the quiet power of choosing what is true — a small, steady turn toward the light each week.</p>
+          <div class="meta">Subscription · weekly issues · launching soon</div>
+          <span class="cta">Visit the Devotional →</span>
+        </a>
+
+        <a class="product-card" href="/workbooks/">
+          <div class="label">03 · MENTAL CLARITY WORKBOOKS</div>
+          <h2>30-day workbook systems for reducing mental noise.</h2>
+          <p>Daily guided exercises for overthinking, anxiety triggers, and the reset routines that calm a busy mind.</p>
+          <div class="meta">$14.99 · printable PDF · available on Etsy</div>
+          <span class="cta">Visit Workbooks →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="mailto:hello@briefturn.com">Contact</a>
+    <a href="/blog-posts/terms.html">Terms</a>
+    <div style="margin-top: 16px;">© Briefturn</div>
+  </div>
+</footer>
+
+</body>
+</html>
